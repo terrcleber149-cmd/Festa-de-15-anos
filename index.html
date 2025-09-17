@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festa de 15 Anos de Maria</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap');
+
+    body {
+      margin: 0;
+      background: #000 url("sua_imagem_layout.png") no-repeat center/cover;
+      font-family: 'UnifrakturCook', cursive;
+      color: #e9dbf7;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    header h1 {
+      font-size: 4rem;
+      margin: 0;
+      color: #d7b2ff;
+      text-shadow: 2px 2px 6px #000;
+    }
+
+    header h2 {
+      font-size: 2.5rem;
+      margin: 0;
+      color: #d7b2ff;
+      text-shadow: 2px 2px 6px #000;
+    }
+
+    nav {
+      margin: 15px 0;
+    }
+
+    nav a {
+      color: #d7b2ff;
+      font-size: 1.3rem;
+      text-decoration: none;
+      margin: 0 10px;
+      padding: 8px 15px;
+      border: 2px solid #a67db8;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: #a67db8;
+      color: #000;
+    }
+
+    section {
+      background: rgba(0,0,0,0.7);
+      border: 2px solid #a67db8;
+      border-radius: 15px;
+      margin: 20px auto;
+      max-width: 95%;
+      padding: 20px;
+      box-shadow: 0 0 15px #a67db8;
+    }
+
+    h2, h3 {
+      color: #d7b2ff;
+      margin-bottom: 15px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    label {
+      text-align: left;
+      font-size: 1rem;
+      color: #e6e6e6;
+    }
+
+    input {
+      padding: 8px;
+      border: 1px solid #a67db8;
+      border-radius: 10px;
+      background: #1a1a1a;
+      color: #fff;
+      font-family: 'UnifrakturCook', cursive;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #a67db8;
+      border: none;
+      border-radius: 15px;
+      padding: 10px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #d7b2ff;
+      color: #000;
+    }
+
+    /* Mapa */
+    #mapa {
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border-radius: 0;
+      border: none;
+    }
+
+    #mapa svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: none;
+      border-radius: 0;
+      background: #111;
+    }
+
+    svg text {
+      font-size: 1.3rem;
+    }
+
+    .emergency {
+      color: #ffcc00;
+      font-size: 1.3rem;
+      margin-top: 10px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      font-size: 1.3rem;
+    }
+
+    li {
+      margin: 10px 0;
+      padding: 10px;
+      border-bottom: 1px solid #a67db8;
+    }
+
+    .hora {
+      color: #ffcc00;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Maria</h1>
+    <h2>15 Anos</h2>
+    <nav>
+      <a href="#inscricoes">📝 Inscrições</a>
+      <a href="#mapa">🗺️ Mapa</a>
+      <a href="#cardapio">🍷 Cardápio</a>
+      <a href="#cronograma">⏳ Cronograma</a>
+      <a href="#emergencia">🚨 Emergência</a>
+    </nav>
+  </header>
+
+  <!-- Inscrições -->
+  <section id="inscricoes">
+    <h3>Inscrições</h3>
+    <p>Escolha se deseja participar ajudando no evento ou como convidado especial.</p>
+
+    <h3>Participantes</h3>
+    <form id="form-participante">
+      <label for="nome-part">Nome:</label>
+      <input type="text" id="nome-part" required>
+      <label for="email-part">Email:</label>
+      <input type="email" id="email-part" required>
+      <label for="funcao">Função:</label>
+      <input type="text" id="funcao" required>
+      <button type="submit">Enviar</button>
+    </form>
+
+    <h3>Convidados</h3>
+    <form id="form-convidado">
+      <label for="nome-conv">Nome:</label>
+      <input type="text" id="nome-conv" required>
+      <label for="email-conv">Email:</label>
+      <input type="email" id="email-conv" required>
+      <button type="submit">Confirmar Presença</button>
+      <audio id="send-sound" src="som.mp3"></audio>
+    </form>
+  </section>
+
+  <!-- Mapa -->
+  <section id="mapa">
+    <h2>🗺️ Mapa do Local</h2>
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet">
+      <rect x="0" y="0" width="1200" height="800" fill="#111" stroke="#a67db8" stroke-width="6"/>
+      <rect x="550" y="750" width="100" height="40" fill="#333"/>
+      <text x="600" y="780" fill="#fff" text-anchor="middle">Entrada</text>
+      <rect x="550" y="0" width="100" height="40" fill="#333"/>
+      <text x="600" y="30" fill="#fff" text-anchor="middle">Saída</text>
+      <rect x="70" y="250" width="280" height="280" fill="#222" stroke="#d7b2ff" stroke-width="3"/>
+      <text x="210" y="300" fill="#fff" text-anchor="middle">Área de Participantes</text>
+      <rect x="850" y="250" width="280" height="280" fill="#222" stroke="#d7b2ff" stroke-width="3"/>
+      <text x="990" y="300" fill="#fff" text-anchor="middle">Área de Convidados</text>
+      <!-- Banheiros juntos canto superior direito -->
+      <circle cx="1050" cy="60" r="40" fill="#444"/>
+      <text x="1050" y="65" fill="#fff" text-anchor="middle">Banheiro 1</text>
+      <circle cx="1150" cy="60" r="40" fill="#444"/>
+      <text x="1150" y="65" fill="#fff" text-anchor="middle">Banheiro 2</text>
+      <!-- Palco Slipknot canto direito -->
+      <rect x="900" y="600" width="250" height="150" fill="#660000" stroke="#ff0000" stroke-width="3"/>
+      <text x="1025" y="680" fill="#fff" text-anchor="middle">🎤 Palco Slipknot</text>
+      <!-- Área de Alimentação -->
+      <rect x="400" y="300" width="400" height="250" fill="#333" stroke="#d7b2ff" stroke-width="3"/>
+      <text x="600" y="340" fill="#fff" text-anchor="middle">Área de Alimentação</text>
+    </svg>
+  </section>
+
+  <!-- Cardápio -->
+  <section id="cardapio">
+    <h2>🍷 Cardápio Gótico</h2>
+    <ul>
+      <li><strong>Asas de Morcego</strong> – Frango apimentado</li>
+      <li><strong>Poção Vermelha</strong> – Suco de frutas vermelhas</li>
+      <li><strong>Bolos de Cemitério</strong> – Mini bolos de chocolate</li>
+      <li><strong>Fantasmas Flutuantes</strong> – Marshmallows com cobertura branca</li>
+      <li><strong>Olhos de Vampiro</strong> – Brigadeiro com cereja no centro</li>
+      <li><strong>Sangue de Dragão</strong> – Drink sem álcool de morango</li>
+    </ul>
+  </section>
+
+  <!-- Cronograma -->
+  <section id="cronograma">
+    <h2>⏳ Cronograma da Festa</h2>
+    <ul>
+      <li><span class="hora">21:00</span> – Abertura dos portões & recepção</li>
+      <li><span class="hora">22:30</span> – Apresentação musical "Noite das Trevas"</li>
+      <li><span class="hora">23:30</span> – 🎸 Show da banda <strong>Slipknot</strong></li>
+      <li><span class="hora">00:00</span> – Corte do Bolo Gótico</li>
+      <li><span class="hora">01:30</span> – Ritual das Velas</li>
+      <li><span class="hora">03:00</span> – 💃 <strong>Baile das Sombras</strong></li>
+      <li><span class="hora">05:00</span> – Encerramento & despedida</li>
+    </ul>
+  </section>
+
+  <!-- Emergência -->
+  <section id="emergencia">
+    <h3>Emergência</h3>
+    <p class="emergency">Em caso de emergência: 190 (Polícia) ou 192 (Ambulância)</p>
+  </section>
+
+  <script>
+    const som = document.getElementById("send-sound");
+    document.getElementById("form-convidado").addEventListener("submit", e => {
+      e.preventDefault();
+      som.play();
+      alert("Confirmação enviada!");
+    });
+
+    document.getElementById("form-participante").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("Inscrição como participante enviada!");
+    });
+  </script>
+</body>
+</html>
